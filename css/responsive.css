@@ -16,6 +16,11 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .concierge-showcase {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
   .cost-box, .partnership-box {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -88,15 +93,6 @@
     justify-content: center;
   }
 
-  .demo-body {
-    grid-template-columns: 1fr;
-  }
-
-  .demo-sidebar {
-    border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
   .philosophy-grid {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -113,6 +109,11 @@
 
   .form-group.full-width {
     grid-column: span 1;
+  }
+
+  /* Phone Mockup responsive */
+  .phone-mockup {
+    max-width: 320px;
   }
 }
 
@@ -142,17 +143,19 @@
     font-size: 1.75rem;
   }
 
-  .demo-tab {
-    padding: 14px 18px;
-    font-size: 0.88rem;
+  .industry-tab {
+    padding: 10px 16px;
+    font-size: 0.85rem;
   }
 
-  .demo-chat-messages {
+  .chat-messages {
     padding: 16px;
+    height: 420px;
   }
 
   .chat-msg {
     max-width: 90%;
+    font-size: 0.85rem;
   }
 
   .hero-trust-bar {
@@ -168,6 +171,25 @@
     flex-direction: column;
     gap: 16px;
     text-align: center;
+  }
+
+  .narrative-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .narrative-number {
+    font-size: 2rem;
+  }
+
+  .phone-mockup {
+    max-width: 100%;
+  }
+
+  .phone-screen {
+    aspect-ratio: 390 / 780;
+    max-height: 700px;
   }
 }
 
@@ -188,6 +210,16 @@
 
   .cta-title {
     font-size: 1.75rem;
+  }
+
+  .phone-screen {
+    aspect-ratio: 390 / 720;
+    max-height: 650px;
+  }
+
+  .chat-messages {
+    height: 360px;
+    padding: 12px;
   }
 }
 

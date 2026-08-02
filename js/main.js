@@ -6,7 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
   initMobileMenu();
   initRevenueCalculator();
-  initInteractiveDemo();
+  initPhoneMockup();
+  initIndustryTabs();
   initSmoothScroll();
   initContactForm();
   initCurrentYear();
@@ -89,241 +90,162 @@ function initRevenueCalculator() {
 }
 
 /* ==========================================================================
-   INTERACTIVE DEMO CENTERPIECE ENGINE
+   PHONE MOCKUP VISUAL (Static Conversation Preview)
    ========================================================================== */
 
-const INDUSTRY_DATA = {
+const PHONE_MOCKUP_DATA = {
   wedding: {
     name: "Grand Estate Weddings",
     category: "Luxury Event Venue",
     avatar: "GE",
-    initialMsg: "Hello! Thank you for reaching out to Grand Estate Weddings. How can I help you plan your special day?",
-    prompts: [
-      "What are your venue rental rates?",
-      "Can I schedule a tour this weekend?",
-      "What is your maximum guest capacity?"
+    messages: [
+      { type: "bot", text: "Hello! Thank you for reaching out to Grand Estate Weddings. How can I help you plan your special day?", time: "8:45 PM" },
+      { type: "user", text: "What are your venue rental rates for a Saturday wedding?", time: "8:45 PM" },
+      { type: "bot", text: "Our weekend wedding packages start at $8,500, which includes full exclusive access to the estate grounds, bridal suite, and reception hall. Would you like me to send our complete pricing brochure or book a private walkthrough?", time: "8:45 PM" },
+      { type: "user", text: "Can I schedule a tour this weekend?", time: "8:46 PM" },
+      { type: "bot", text: "We have tour slots open this Saturday at 11:00 AM and 2:30 PM. Shall I reserve one of these times for you? I'll just need your name and phone number to confirm.", time: "8:46 PM" },
+      { type: "system", text: "✓ Lead Qualified • Appointment Confirmed", time: "8:46 PM" },
+      { type: "bot", text: "Perfect! Your tour is confirmed for Saturday at 11:00 AM. You'll receive a confirmation SMS shortly. We look forward to showing you the estate!", time: "8:46 PM" }
     ],
-    responses: {
-      "What are your venue rental rates?": "Our weekend wedding packages start at $8,500, which includes full exclusive access to the estate grounds, bridal suite, and reception hall. Would you like me to send our complete pricing brochure to your email or book a private walkthrough?",
-      "Can I schedule a tour this weekend?": "We have tour slots open this Saturday at 11:00 AM and 2:30 PM. Shall I reserve one of these times for you? I'll just need your name and phone number to confirm.",
-      "What is your maximum guest capacity?": "Our indoor Grand Ballroom accommodates up to 250 seated guests, while our outdoor garden grounds can host up to 400 guests. Would you like to check availability for a specific date range?"
-    }
+    quickReplies: ["View Availability", "Request Brochure", "Book Tour"]
   },
   dental: {
     name: "Apex Dental Care",
     category: "Modern Dental Clinic",
     avatar: "AD",
-    initialMsg: "Welcome to Apex Dental Care! Are you looking to book an appointment or do you have a question about our dental services?",
-    prompts: [
-      "Do you accept emergency visits?",
-      "How much is teeth whitening?",
-      "I'd like to book a hygiene cleaning."
+    messages: [
+      { type: "bot", text: "Welcome to Apex Dental Care! Are you looking to book an appointment or do you have a question about our dental services?", time: "9:12 PM" },
+      { type: "user", text: "Do you accept emergency visits for tooth pain?", time: "9:12 PM" },
+      { type: "bot", text: "Yes! We reserve daily emergency slots for severe tooth pain or dental injuries. We can see you today at 2:00 PM. Would you like me to reserve this emergency slot for you now?", time: "9:12 PM" },
+      { type: "user", text: "Yes, please book it for 2 PM.", time: "9:13 PM" },
+      { type: "bot", text: "Excellent! Your emergency appointment is confirmed for today at 2:00 PM. Our concierge will send a confirmation SMS with check-in details. Is there anything else you need?", time: "9:13 PM" },
+      { type: "system", text: "✓ Emergency Appointment Booked • SMS Sent", time: "9:13 PM" }
     ],
-    responses: {
-      "Do you accept emergency visits?": "Yes! We reserve daily emergency slots for severe tooth pain or dental injuries. We can see you today at 2:00 PM. Would you like me to reserve this emergency slot for you now?",
-      "How much is teeth whitening?": "Our professional in-office whitening treatment is currently $350 and includes custom takeaway touch-up trays. Would you like to schedule a quick consultation?",
-      "I'd like to book a hygiene cleaning.": "Wonderful! We have hygiene openings this Thursday at 9:00 AM and Friday at 1:30 PM. Which time works best for your schedule?"
-    }
+    quickReplies: ["Book Cleaning", "Insurance Check", "Emergency Slot"]
   },
   law: {
     name: "Vanguard Legal Group",
     category: "Corporate & Private Counsel",
     avatar: "VL",
-    initialMsg: "Welcome to Vanguard Legal Group. We advise on Business Law, Litigation, and Estate Planning. How may our legal team assist you today?",
-    prompts: [
-      "How do I schedule a confidential consultation?",
-      "What areas of law do you practice?",
-      "What are your retainer fees?"
+    messages: [
+      { type: "bot", text: "Welcome to Vanguard Legal Group. We advise on Business Law, Litigation, and Estate Planning. How may our legal team assist you today?", time: "7:28 PM" },
+      { type: "user", text: "How do I schedule a confidential consultation?", time: "7:28 PM" },
+      { type: "bot", text: "We offer initial 30-minute confidential consultations with an attorney. We have availability tomorrow at 10:00 AM or 3:00 PM. May I have your full name and legal subject matter to hold a spot?", time: "7:28 PM" },
+      { type: "user", text: "Tomorrow 10 AM works. Corporate contract review.", time: "7:29 PM" },
+      { type: "bot", text: "Confirmed. Your 30-minute consultation is scheduled for tomorrow at 10:00 AM with a senior partner. A secure calendar invite will be emailed shortly.", time: "7:29 PM" },
+      { type: "system", text: "✓ Consultation Booked • Calendar Invite Sent", time: "7:29 PM" }
     ],
-    responses: {
-      "How do I schedule a confidential consultation?": "We offer initial 30-minute confidential consultations with an attorney. We have availability tomorrow at 10:00 AM or 3:00 PM. May I have your full name and legal subject matter to hold a spot?",
-      "What areas of law do you practice?": "Our core practice areas include Corporate Law, Contract Review, Commercial Litigation, and High-Net-Worth Estate Planning. What specific matter are you facing?",
-      "What are your retainer fees?": "Retainers vary based on the complexity of the matter. After a brief 10-minute discovery call, our senior partner can outline exact terms. Would you like to schedule that call today?"
-    }
+    quickReplies: ["Corporate Law", "Estate Planning", "Litigation"]
   },
   medical: {
     name: "Pacific Medical Center",
     category: "Healthcare Practice",
     avatar: "PM",
-    initialMsg: "Hello from Pacific Medical Center! How can our patient concierge team assist you today?",
-    prompts: [
-      "Are you accepting new patients?",
-      "What are your clinic operating hours?",
-      "Can I book a specialist consultation?"
+    messages: [
+      { type: "bot", text: "Hello from Pacific Medical Center! How can our patient concierge team assist you today?", time: "10:03 AM" },
+      { type: "user", text: "Are you accepting new patients for primary care?", time: "10:03 AM" },
+      { type: "bot", text: "Yes, we are currently accepting new primary care patients! We accept most major health insurance plans. Would you like to start your registration online or schedule a first visit?", time: "10:03 AM" },
+      { type: "user", text: "I'd like to schedule a first visit.", time: "10:04 AM" },
+      { type: "bot", text: "Wonderful! We have new patient openings Thursday at 9:00 AM or Friday at 1:30 PM. Which time works best? I'll also need your preferred contact method for intake forms.", time: "10:04 AM" },
+      { type: "system", text: "✓ New Patient Registered • Intake Forms Sent", time: "10:04 AM" }
     ],
-    responses: {
-      "Are you accepting new patients?": "Yes, we are currently accepting new primary care patients! We accept most major health insurance plans. Would you like to start your registration online or schedule a first visit?",
-      "What are your clinic operating hours?": "Our clinic is open Monday through Friday from 8:00 AM to 6:00 PM, and Saturdays from 9:00 AM to 1:00 PM. Urgent after-hours calls are handled 24/7 by our Concierge system.",
-      "Can I book a specialist consultation?": "Certainly! Our internal medicine and cardiology specialists are available next week. What day of the week works best for your visit?"
-    }
+    quickReplies: ["Book Appointment", "Insurance Verify", "Specialist Referral"]
   },
   business: {
     name: "Prime Business Services",
     category: "B2B Professional Services",
     avatar: "PB",
-    initialMsg: "Welcome to Prime Business Services! How can we help elevate and streamline your business operations today?",
-    prompts: [
-      "What services do you offer?",
-      "How quickly can we get started?",
-      "I'd like to request a customized quote."
+    messages: [
+      { type: "bot", text: "Welcome to Prime Business Services! How can we help elevate and streamline your business operations today?", time: "2:15 PM" },
+      { type: "user", text: "What services do you offer for workflow automation?", time: "2:15 PM" },
+      { type: "bot", text: "We specialize in AI & Workflow Automation, custom Business Systems, CRM Integration, and Autonomous Lead Concierges that capture inquiries 24/7. Which area is your primary focus right now?", time: "2:15 PM" },
+      { type: "user", text: "Lead Concierge sounds right. How fast to deploy?", time: "2:16 PM" },
+      { type: "bot", text: "Our onboarding begins with a 20-minute discovery audit. We typically deploy a trained Lead Concierge within 3–5 business days. Would you like to pick a discovery call slot?", time: "2:16 PM" },
+      { type: "system", text: "✓ Discovery Scheduled • Concierge Deployment Queued", time: "2:16 PM" }
     ],
-    responses: {
-      "What services do you offer?": "We specialize in Technology Consulting, AI & Workflow Automation, Business Website Development, and SEO Architecture. Which area is your primary focus right now?",
-      "How quickly can we get started?": "Our onboarding process begins with a 20-minute discovery audit. We can typically initiate new client implementation within 3 to 5 business days. Would you like to pick a discovery call slot?",
-      "I'd like to request a customized quote.": "I would be glad to gather details for a tailored proposal. Could you briefly share your industry and main technical goal?"
-    }
+    quickReplies: ["Discovery Audit", "See Live Demo", "Custom Quote"]
   }
 };
 
-let currentIndustryKey = "wedding";
+function initPhoneMockup() {
+  const messagesContainer = document.getElementById("chat-messages");
+  const quickRepliesContainer = document.getElementById("quick-replies");
+  const bizAvatar = document.querySelector(".chat-avatar");
+  const bizName = document.querySelector(".chat-name");
+  const bizStatus = document.querySelector(".chat-status");
 
-function initInteractiveDemo() {
-  const tabs = document.querySelectorAll(".demo-tab");
-  const messagesContainer = document.querySelector(".demo-chat-messages");
-  const bizNameEl = document.querySelector(".demo-biz-name");
-  const bizCatEl = document.querySelector(".demo-biz-category");
-  const bizAvatarEl = document.querySelector(".demo-biz-avatar");
-  const promptsListEl = document.querySelector(".demo-prompts-list");
-  const inputEl = document.querySelector(".demo-input");
-  const sendBtn = document.querySelector(".demo-send-btn");
+  if (!messagesContainer) return;
 
-  if (!tabs.length || !messagesContainer) return;
+  function renderIndustry(key) {
+    const data = PHONE_MOCKUP_DATA[key];
 
-  function loadIndustry(key) {
-    currentIndustryKey = key;
-    const data = INDUSTRY_DATA[key];
+    // Update header
+    if (bizAvatar) bizAvatar.textContent = data.avatar;
+    if (bizName) bizName.textContent = data.name;
+    if (bizStatus) bizStatus.textContent = "Autonomous Concierge • Active";
 
-    // Update UI headers
-    if (bizNameEl) bizNameEl.textContent = data.name;
-    if (bizCatEl) bizCatEl.textContent = data.category;
-    if (bizAvatarEl) bizAvatarEl.textContent = data.avatar;
-
-    // Update active tab styling
-    tabs.forEach((tab) => {
-      const isActive = tab.dataset.industry === key;
-      tab.classList.toggle("active", isActive);
-      tab.setAttribute("aria-selected", isActive);
-    });
-
-    // Update prompt buttons
-    if (promptsListEl) {
-      promptsListEl.innerHTML = "";
-      data.prompts.forEach((promptText) => {
-        const btn = document.createElement("button");
-        btn.className = "demo-prompt-btn";
-        btn.textContent = promptText;
-        btn.addEventListener("click", () => handleUserMessage(promptText));
-        promptsListEl.appendChild(btn);
-      });
-    }
-
-    // Reset Chat Messages with initial greeting
+    // Render messages
     messagesContainer.innerHTML = "";
-    appendBotMessage(data.initialMsg);
-  }
-
-  function appendUserMessage(text) {
-    const msg = document.createElement("div");
-    msg.className = "chat-msg user";
-    msg.textContent = text;
-    messagesContainer.appendChild(msg);
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-  }
-
-  function appendBotMessage(text, hasBooking = false) {
-    const msg = document.createElement("div");
-    msg.className = "chat-msg bot";
-    msg.textContent = text;
-
-    if (hasBooking) {
-      const bookingCard = document.createElement("div");
-      bookingCard.className = "demo-booking-card";
-      bookingCard.innerHTML = `
-        <div class="booking-card-header">📅 Instant Appointment Booking</div>
-        <div class="booking-card-slots">
-          <button class="slot-btn">Tomorrow @ 10:00 AM</button>
-          <button class="slot-btn">Tomorrow @ 2:30 PM</button>
-          <button class="slot-btn">Thursday @ 11:15 AM</button>
-        </div>
-      `;
-      bookingCard.querySelectorAll(".slot-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          appendUserMessage(`Selected: ${btn.textContent}`);
-          showTyping(() => {
-            appendBotMessage("✨ Excellent! Your appointment request has been logged. Our concierge will send a confirmation SMS to your number shortly. Is there anything else I can help with?");
-          });
-        });
-      });
-      msg.appendChild(bookingCard);
-    }
-
-    messagesContainer.appendChild(msg);
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-  }
-
-  function showTyping(callback) {
-    const typing = document.createElement("div");
-    typing.className = "chat-typing";
-    typing.innerHTML = `
-      <div class="typing-dot"></div>
-      <div class="typing-dot"></div>
-      <div class="typing-dot"></div>
-    `;
-    messagesContainer.appendChild(typing);
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-    setTimeout(() => {
-      typing.remove();
-      callback();
-    }, 1100);
-  }
-
-  function handleUserMessage(text) {
-    if (!text.trim()) return;
-
-    appendUserMessage(text);
-    if (inputEl) inputEl.value = "";
-
-    const data = INDUSTRY_DATA[currentIndustryKey];
-    const knownResponse = data.responses[text];
-
-    showTyping(() => {
-      if (knownResponse) {
-        const isBookingPrompt = text.toLowerCase().includes("schedule") || text.toLowerCase().includes("book") || text.toLowerCase().includes("visit");
-        appendBotMessage(knownResponse, isBookingPrompt);
+    data.messages.forEach((msg, index) => {
+      const msgEl = document.createElement("div");
+      msgEl.className = `chat-msg ${msg.type}`;
+      msgEl.style.animationDelay = `${index * 150}ms`;
+      
+      if (msg.type === "system") {
+        msgEl.innerHTML = `<span>${msg.text}</span>`;
       } else {
-        // Generic intelligent fallback response
-        appendBotMessage(`Thank you for your inquiry about "${text}". Our Lead Concierge evaluates customer questions 24/7 and seamlessly captures your details so your team never misses an opportunity. Would you like to schedule a 10-minute consultation?`, true);
+        msgEl.innerHTML = `<span>${msg.text}</span><span class="msg-time">${msg.time}</span>`;
       }
+      
+      messagesContainer.appendChild(msgEl);
     });
+
+    // Render quick replies (static display)
+    if (quickRepliesContainer) {
+      quickRepliesContainer.innerHTML = "";
+      data.quickReplies.forEach((reply) => {
+        const btn = document.createElement("span");
+        btn.className = "chat-quick-reply";
+        btn.textContent = reply;
+        quickRepliesContainer.appendChild(btn);
+      });
+    }
   }
 
-  // Tab click events
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      loadIndustry(tab.dataset.industry);
-    });
-  });
-
-  // Input & Send button
-  if (sendBtn && inputEl) {
-    sendBtn.addEventListener("click", () => {
-      handleUserMessage(inputEl.value);
-    });
-
-    inputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        handleUserMessage(inputEl.value);
-      }
-    });
-  }
-
-  // Initial load
-  loadIndustry("wedding");
+  // Initial render with wedding
+  renderIndustry("wedding");
+  
+  // Make renderIndustry globally accessible for tabs
+  window.renderPhoneIndustry = renderIndustry;
 }
 
 /* ==========================================================================
-   SMOOTH SCROLLING
+   INDUSTRY TABS (Static Visual Switcher)
+   ========================================================================== */
+
+function initIndustryTabs() {
+  const tabs = document.querySelectorAll(".industry-tab");
+  
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const industry = tab.dataset.industry;
+      
+      // Update active state
+      tabs.forEach((t) => {
+        t.classList.toggle("active", t.dataset.industry === industry);
+        t.setAttribute("aria-selected", t.dataset.industry === industry);
+      });
+      
+      // Render the selected industry
+      if (window.renderPhoneIndustry) {
+        window.renderPhoneIndustry(industry);
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   NAVBAR SCROLL STATE
    ========================================================================== */
 
 function initSmoothScroll() {
